@@ -1,0 +1,15 @@
+mach create "PolarFire-SoC"
+
+machine LoadPlatformDescription @./polarfire.repl
+
+showAnalyzer uart0
+
+sysbus LoadELF @./test002.elf
+
+# Point PC to the base address of memory
+cpu PC 0x80000000
+
+# Give RISC-V a valid 128MB isolated Stack Frame space
+cpu SP 0x88000000
+
+echo "RISC-V Platform layout loaded successfully. Type 'start' to boot!"
